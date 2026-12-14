@@ -1,0 +1,18 @@
+{
+  "slug": "castlerely-info",
+  "name": "CastleRely",
+  "category": "Remote desktop",
+  "status": "Nearing release",
+  "intro": "See your desktop on a paired phone and control it through a Raspberry Pi Pico plugged into the computer.",
+  "cardIcon": "./castlerely.png",
+  "overview": [
+    "A build finishes on the computer in the other room. From your phone, you can check the result, move the pointer, and type a reply to a prompt without leaving your seat.",
+    "CastleRely splits that interaction into two parts. The host app streams the screen over a local network or VPN. A wired Raspberry Pi Pico turns approved input from the paired device into USB keyboard and mouse actions."
+  ],
+  "facts": [
+    { "label": "Connection", "value": "Local network or VPN" },
+    { "label": "Input hardware", "value": "Raspberry Pi Pico" },
+    { "label": "Stage", "value": "Pre-release testing" }
+  ],
+  "next": "Finish testing setup and pairing before the first store release."
+}

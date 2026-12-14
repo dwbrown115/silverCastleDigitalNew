@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { collectListings, normalizePaymentLink, sanitizeListing, createStripeReader, createCatalogHandler, amountExponent } from "../server/stripe/catalog.mjs";
@@ -231,7 +232,7 @@ test("manifest network and body parsing deadlines are bounded even if fetch igno
 });
 
 test("project build helper publishes only normalized listing URLs and optional IDs", async () => {
-  const listings = await readProjectListings(new URL("../src/Data/projects", import.meta.url).pathname);
+  const listings = await readProjectListings(fileURLToPath(new URL("../src/Data/projects", import.meta.url)));
   assert.deepEqual(validateManifest(JSON.parse(JSON.stringify(listings))), listings);
   for (const listing of listings) assert.ok(Object.keys(JSON.parse(JSON.stringify(listing))).every((key) => ["paymentLink", "paymentLinkId"].includes(key)));
 });

@@ -1,0 +1,25 @@
+{
+  "slug": "castleaf-info",
+  "name": "Castleaf",
+  "category": "PDF editor",
+  "status": "Available now",
+  "intro": "Mark up PDFs, fill forms, and put pages in order. Your documents stay on your computer.",
+  "cardIcon": "./castleaf-mark.webp",
+  "image": "./castleaf-editor.webp",
+  "imageAlt": "A coastal field guide open in the Castleaf PDF editor",
+  "tryHere": { "label": "Open free editor", "href": "https://castleaf.app/", "external": true },
+  "secondaryAction": { "label": "View desktop license", "href": "https://shop.silvercastledigital.com/products/castleaf", "external": true },
+  "overview": [
+    {
+      "text": "Open a PDF in your browser, highlight a passage, circle a detail, or add a note. You can fill supported forms and export a new copy while keeping the original intact.",
+      "image": "./castleaf-markup.webp",
+      "imageAlt": "Highlighted text and a hand-drawn circle on a contour map in Castleaf"
+    },
+    "If you only need part of a document, you can reorder, rotate, or extract pages before you export. The web editor is free to use. A one-time desktop license is available for Mac and Windows."
+  ],
+  "facts": [
+    { "label": "Web", "value": "Free in your browser" },
+    { "label": "Desktop", "value": "Mac and Windows" },
+    { "label": "Desktop license", "value": "One-time purchase" }
+  ]
+}

@@ -8,6 +8,9 @@ import ProjectOffer from "../../Components/ProjectOffer";
 import "./projects.scss";
 
 const projectOrder = [
+  "castleaf-info",
+  "castlerely-info",
+  "aetherforge-info",
   "recall-harbor-info",
   "kernel-info",
   "kjr-info",
@@ -55,7 +58,11 @@ function WorkflowVisual() {
   );
 }
 
-function renderProjectPlaceholder(project, index) {
+function renderProjectArt(project, index) {
+  if (project.cardIcon) return <div className="project-icon"><img src={project.cardIcon} alt="" loading="lazy" /></div>;
+  if (project.image) return <img src={project.image} alt={project.imageAlt || ""} loading="lazy" />;
+  if (project.slug === "automatic-task-helper-info") return <WorkflowVisual />;
+
   return (
     <div className="project-placeholder" aria-label={`${project.name}: ${project.category}`} role="img">
       <span className="project-placeholder-number">Project {String(index + 1).padStart(2, "0")}</span>
@@ -70,19 +77,21 @@ function renderProjectPlaceholder(project, index) {
 
 /* eslint-disable react/prop-types */
 export function ProjectCard({ project, index, stripePreview = false, showDetails = true }) {
-  const tryHere = project.tryHere;
+  const actions = [project.tryHere, project.secondaryAction].filter(Boolean);
   return (
     <article className={`project-card project-card-${project.name.toLowerCase().replaceAll(/[^a-z]+/g, "-")}`}>
-      <div className="project-art">
-        {project.image ? <img src={project.image} alt={project.imageAlt || ""} loading="lazy" /> : project.slug === "automatic-task-helper-info" ? <WorkflowVisual /> : renderProjectPlaceholder(project, index)}
-      </div>
+      <div className="project-art">{renderProjectArt(project, index)}</div>
       <div className="project-meta"><span>{project.category}</span><span className="project-status">{project.status}</span></div>
       <h3>{project.name}</h3>
       <p>{project.intro}</p>
-      {tryHere && (
-        <a className="project-try-link" href={tryHere.href} {...(tryHere.external ? { target: "_blank", rel: "noreferrer" } : {})}>
-          {tryHere.label || "Try here"}<span aria-hidden="true">↗</span>
-        </a>
+      {actions.length > 0 && (
+        <div className="project-links">
+          {actions.map((action) => (
+            <a key={action.href} className="project-try-link" href={action.href} {...(action.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+              {action.label || "Try here"}<span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
       )}
       <ProjectOffer content={project} projectName={project.name} preview={stripePreview} />
       {showDetails && <Link className="project-action" to={`/${project.slug}`}>

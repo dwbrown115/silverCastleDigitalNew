@@ -10,12 +10,15 @@
 .detail-intro-wrap { max-width: 760px; margin-left: auto; }
 .detail-intro-wrap.has-action-only { margin-top: 2.5rem; }
 .detail-intro-wrap .detail-intro { margin-left: 0; }
+.detail-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+.detail-links .detail-try-link { min-height: 2.75rem; }
 .detail-try-link { width: fit-content; display: inline-flex; align-items: center; gap: .6rem; margin-top: 1rem; color: var(--blue); border-bottom: 1px solid currentColor; font-size: .88rem; font-weight: 700; }
 .detail-try-link:hover { color: var(--white); }
 .project-detail-media { padding: 4.5rem 0 0; }
 .project-detail-media.has-no-image { padding-top: 2rem; }
 .detail-art { width: 100%; height: min(62vw, 46rem); overflow: hidden; background: var(--ink-soft); }
 .detail-art > img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.detail-art[data-project="castleaf-info"] { height: auto; aspect-ratio: 3 / 2; }
 .detail-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 2rem 0 4.5rem; border-bottom: 1px solid var(--line-light); }
 .detail-facts > div { padding: 0 2rem; border-left: 1px solid var(--line-light); }
 .detail-facts > div:first-child { padding-left: 0; border-left: 0; }

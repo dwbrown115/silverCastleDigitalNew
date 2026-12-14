@@ -19,7 +19,9 @@ function resolveBlurb(jsonPath, blurb) {
 
 function prepareContent(jsonPath, content) {
   const prepared = { ...content };
-  if (Object.hasOwn(content, "image")) prepared.image = resolveLocalAsset(jsonPath, content.image);
+  for (const field of ["image", "cardIcon"]) {
+    if (Object.hasOwn(content, field)) prepared[field] = resolveLocalAsset(jsonPath, content[field]);
+  }
   if (Object.hasOwn(content, "overview")) prepared.overview = content.overview.map((blurb) => resolveBlurb(jsonPath, blurb));
   return prepared;
 }

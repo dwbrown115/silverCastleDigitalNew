@@ -1,0 +1,18 @@
+{
+  "slug": "aetherforge-info",
+  "name": "AetherForge",
+  "category": "Game engines",
+  "status": "In development",
+  "intro": "A Magic: The Gathering rules engine that reads card text, manages mana, and resolves the stack. Play against an AI opponent or test a board state in the sandbox.",
+  "cardIcon": "./aetherforge.svg",
+  "tryHere": { "label": "Open AetherForge", "href": "https://aetherforge-engine.com/", "external": true },
+  "overview": [
+    "What happens when a second spell changes the target of the first? AetherForge gives you a place to set up that interaction and see how the stack resolves.",
+    "The engine reads Oracle text, the official wording of each card, to work out how abilities behave. The sandbox lets you explore individual interactions, while a game against the AI puts those same rules to work across turns."
+  ],
+  "facts": [
+    { "label": "Game", "value": "Magic: The Gathering" },
+    { "label": "Focus", "value": "Card rules and interactions" },
+    { "label": "Modes", "value": "AI opponent and sandbox" }
+  ]
+}

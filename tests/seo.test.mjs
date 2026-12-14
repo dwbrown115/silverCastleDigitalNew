@@ -132,3 +132,22 @@ test("the public Stripe manifest matches project references and excludes synthet
     assert.ok(!source.includes("api.stripe.com/v1"), file);
   }
 });
+
+test("the new portfolio cards and their static pages expose the same public destinations", () => {
+  const home = readFileSync(new URL("index.html", dist), "utf8");
+  const cards = home.match(/<article class="project-card [\s\S]*?<\/article>/g);
+  const destinations = {
+    "castleaf-info": ["https://castleaf.app/", "https://shop.silvercastledigital.com/products/castleaf"],
+    "castlerely-info": [],
+    "aetherforge-info": ["https://aetherforge-engine.com/"],
+  };
+  for (const [slug, links] of Object.entries(destinations)) {
+    const matches = cards.filter((card) => card.includes(`href="/${slug}"`));
+    assert.equal(matches.length, 1, slug);
+    assert.ok(matches[0].includes(`<h3>${projectIndex[slug].name}</h3>`));
+    const detail = readFileSync(new URL(`${slug}/index.html`, dist), "utf8");
+    for (const markup of [matches[0], detail.match(/<main[\s\S]*?<\/main>/)[0]]) {
+      assert.deepEqual([...markup.matchAll(/href="(https:\/\/[^"]+)"/g)].map((match) => match[1]), links);
+    }
+  }
+});

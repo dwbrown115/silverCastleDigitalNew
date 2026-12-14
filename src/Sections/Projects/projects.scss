@@ -13,13 +13,39 @@
 .project-card-recall-harbor .project-art img { object-position: 63% center; }
 .project-card-kjr-take-to-the-sky- .project-art img { object-position: center 73%; }
 .project-card-r-ritual-research .project-art img, .project-card-last-call-for-beans .project-art img { object-fit: contain; }
+.project-icon {
+  height: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 35%, var(--icon-light, #35315e), var(--icon-dark, var(--ink-soft)));
+  color: var(--icon-line, var(--line-dark));
+}
+.project-icon::before, .project-icon::after {
+  content: "";
+  position: absolute;
+  width: 16rem;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem var(--icon-halo, transparent), 0 0 0 4rem var(--icon-halo, transparent);
+}
+.project-icon::after { width: 20rem; box-shadow: none; opacity: .6; }
+.project-icon img { position: relative; z-index: 1; width: min(45%, 10rem); filter: drop-shadow(0 1rem 1.3rem rgb(0 0 0 / 20%)); transition: transform .5s; }
+.project-card:hover .project-icon img { transform: scale(1.045); }
+.project-card-castleaf { --icon-light: #eef2e5; --icon-dark: #a6bead; --icon-line: rgb(36 72 56 / 20%); --icon-halo: rgb(255 255 245 / 9%); }
+.project-card-castleaf .project-icon img { width: 9rem; padding: 1rem 1.3rem; background: #f4f3eb; border-radius: 24%; }
+.project-card-castlerely { --icon-light: #215f56; --icon-dark: #081b25; --icon-line: rgb(128 249 193 / 23%); --icon-halo: rgb(80 207 168 / 4%); }
+.project-card-aetherforge { --icon-light: #3a3a55; --icon-dark: #0d1021; --icon-line: rgb(251 205 114 / 26%); --icon-halo: rgb(255 214 138 / 4%); }
 .project-meta { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-bottom: 1.1rem; color: var(--muted-light); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
 .project-status { padding: .25rem .5rem; background: #e8e4ff; color: #493ca9; letter-spacing: .02em; text-transform: none; }
 .project-card h3 { margin-bottom: 1rem; font-size: 1.55rem; font-weight: 600; letter-spacing: -.04em; }
 .project-card > p { color: var(--muted-light); line-height: 1.8; }
-.project-try-link { width: fit-content; display: inline-flex; align-items: center; gap: .55rem; margin: .15rem 0 1rem; color: #5f50ce; border-bottom: 1px solid currentColor; font-size: .84rem; font-weight: 700; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: auto 0 1rem; }
+.project-try-link { width: fit-content; display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; color: #5f50ce; text-decoration: underline; text-underline-offset: .35rem; font-size: .84rem; font-weight: 700; }
 .project-try-link:hover { color: var(--ink); }
 .project-action { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--line-light); font-size: .9rem; font-weight: 600; }
+.project-links + .project-action { margin-top: 0; }
 .project-action:hover { color: #5f50ce; }
 .workflow-visual { min-height: 100%; padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(circle at 100% 0, rgba(130,114,255,.25), transparent 35%), var(--ink-soft); color: var(--white); }
 .workflow-label { margin-bottom: 1.6rem; color: var(--muted-dark); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
@@ -48,5 +74,5 @@
 .earlier-card span:nth-child(2) { display: flex; flex-direction: column; gap: .25rem; }
 .earlier-card small { color: var(--muted-light); font-size: .78rem; line-height: 1.45; }
 .earlier-card > span:last-child { padding-right: .6rem; font-size: 1.25rem; }
-@media (max-width: 1000px) { .current-projects { grid-template-columns: 1fr; gap: 3rem; } .project-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 2rem; } .project-art { grid-row: 1 / 6; height: 24rem; margin: 0; } .project-meta, .project-card h3, .project-card > p, .project-try-link, .project-action { grid-column: 2; } }
+@media (max-width: 1000px) { .current-projects { grid-template-columns: 1fr; gap: 3rem; } .project-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 2rem; } .project-art { grid-row: 1 / 6; height: 24rem; margin: 0; } .project-meta, .project-card h3, .project-card > p, .project-links, .project-action { grid-column: 2; } }
 @media (max-width: 700px) { .projects { padding: 5rem 0; } .section-heading { grid-template-columns: 1fr; gap: 1rem; } .project-heading { margin-bottom: 3rem; } .current-projects { gap: 3.5rem; } .project-card { display: flex; } .project-art { height: 22rem; margin-bottom: 1.4rem; } .earlier-heading { flex-direction: column; gap: .4rem; } .earlier-list { grid-template-columns: 1fr; } .earlier-card { grid-template-columns: 5.5rem 1fr auto; } .earlier-card img { width: 5.5rem; height: 4rem; } }

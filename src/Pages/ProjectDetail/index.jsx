@@ -63,9 +63,12 @@ function ProjectDetail() {
             </div>
             {content.status && <span className="detail-status">{content.status}</span>}
           </div>
-          {(content.intro || content.tryHere || content.stripe || content.commerce) && <div className={`detail-intro-wrap${content.intro ? "" : " has-action-only"}`}>
+          {(content.intro || content.tryHere || content.secondaryAction || content.stripe || content.commerce) && <div className={`detail-intro-wrap${content.intro ? "" : " has-action-only"}`}>
             {content.intro && <p className="detail-intro">{content.intro}</p>}
-            {renderActionLink(content.tryHere)}
+            {(content.tryHere || content.secondaryAction) && <div className="detail-links">
+              {renderActionLink(content.tryHere)}
+              {renderActionLink(content.secondaryAction)}
+            </div>}
             <ProjectOffer content={content} projectName={project.name} dark />
           </div>}
         </div>
@@ -73,7 +76,7 @@ function ProjectDetail() {
 
       {(content.image || content.facts?.length > 0) && <section className={`project-detail-media${content.image ? "" : " has-no-image"}`}>
         <div className="container">
-          {content.image && <div className="detail-art"><img src={content.image} alt={content.imageAlt || ""} /></div>}
+          {content.image && <div className="detail-art" data-project={project.slug}><img src={content.image} alt={content.imageAlt || ""} /></div>}
           {content.facts?.length > 0 && <dl className="detail-facts">
             {content.facts.map((fact) => (
               <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
