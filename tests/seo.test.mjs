@@ -154,3 +154,14 @@ test("the new portfolio cards and their static pages expose the same public dest
     }
   }
 });
+
+test("the portfolio uses the Silvercastle name and links directly to the shop in its header", () => {
+  for (const route of getIndexablePaths(projectIndex)) {
+    const html = readFileSync(new URL(`${route.slice(1)}${route === "/" ? "" : "/"}index.html`, dist), "utf8");
+    assert.doesNotMatch(html, /Silver Castle Digital|SilverCastle Digital/, route);
+    assert.match(html, /<title[^>]*>[^<]*Silvercastle Digital/, route);
+    if (route === "/privacy/kitten-jump") continue; // Standalone policy with its own return link.
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
+    assert.match(header, /href="https:\/\/shop\.silvercastledigital\.com\/"[^>]*>[\s\S]*?Shop<\/a>/, route);
+  }
+});

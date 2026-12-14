@@ -1,6 +1,6 @@
 export const SITE_ORIGIN = "https://www.silvercastledigital.com";
-export const SITE_NAME = "Silver Castle Digital";
-export const HOME_DESCRIPTION = "Dakota Brown's independent software practice. Explore useful tools, AI research, and playable games built with agentic systems at Silver Castle Digital.";
+export const SITE_NAME = "Silvercastle Digital";
+export const HOME_DESCRIPTION = "Dakota Brown's independent software practice. Explore useful tools, AI research, and playable games built with agentic systems at Silvercastle Digital.";
 
 const person = { "@type": "Person", "@id": `${SITE_ORIGIN}/#dakota-brown`, name: "Dakota Brown" };
 const organization = {
@@ -54,12 +54,12 @@ export function getPageSeo(pathname, projectIndex) {
     : isProject ? `${name} | ${SITE_NAME}`
     : `Project not found | ${SITE_NAME}`;
   const description = isHome ? HOME_DESCRIPTION
-    : isPrivacy ? "Privacy policy for the Android game KJR: Take To The Sky by SilverCastle Digital. Information about game data, purchases, advertising, and privacy choices."
+    : isPrivacy ? "Privacy policy for the Android game KJR: Take To The Sky by Silvercastle Digital. Information about game data, purchases, advertising, and privacy choices."
     : isProject ? (page ? page.seoDescription || page.intro || page.summary || project.intro : project.seoDescription || project.intro)
-    : "This project page could not be found. Return to the Silver Castle Digital portfolio to browse current projects.";
+    : "This project page could not be found. Return to the Silvercastle Digital portfolio to browse current projects.";
   const canonical = indexable ? `${SITE_ORIGIN}${path}` : null;
   const image = content?.image ? new URL(content.image, SITE_ORIGIN).href : `${SITE_ORIGIN}/silverCastleDigitalLogo2.png`;
-  const imageAlt = content?.image ? content.imageAlt || name : "Silver Castle Digital castle logo";
+  const imageAlt = content?.image ? content.imageAlt || name : "Silvercastle Digital castle logo";
   const graph = [person, organization, website];
 
   if (indexable) {

@@ -1,6 +1,6 @@
-# Silver Castle Digital
+# Silvercastle Digital
 
-The current Silver Castle Digital portfolio and independent software practice website.
+The current Silvercastle Digital portfolio and independent software practice website.
 
 This React/Vite site presents active projects, earlier work, the agentic building approach, and a contact form. It retains the castle mark, indigo/blue identity, original portfolio records, social links, and EmailJS integration from the latest site while updating the design and current positioning.
 

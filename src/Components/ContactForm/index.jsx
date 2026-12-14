@@ -13,7 +13,7 @@ function ContactForm() {
     const data = new FormData(form.current);
 
     if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      const subject = encodeURIComponent(`Silver Castle Digital inquiry from ${data.get("first_name")} ${data.get("last_name")}`);
+      const subject = encodeURIComponent(`Silvercastle Digital inquiry from ${data.get("first_name")} ${data.get("last_name")}`);
       const body = encodeURIComponent(`${data.get("message")}\n\nCurrent website: ${data.get("website") || "Not provided"}\nReply to: ${data.get("email")}`);
       window.location.href = `mailto:dakota.w.brown@silvercastledigital.com?subject=${subject}&body=${body}`;
       setStatus("Opening your email app…");

@@ -2,6 +2,8 @@
 .header-inner { min-height: 5.4rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .brand { display: inline-flex; align-items: center; gap: .8rem; font-weight: 700; letter-spacing: -.035em; }
 .brand img { width: 2rem; height: 2.45rem; object-fit: contain; }
+.nav-shop { margin-left: auto; display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-size: .9rem; font-weight: 700; }
+.nav-shop:hover { color: var(--blue); }
 .site-navigation { display: flex; align-items: center; gap: 2.2rem; font-size: .9rem; }
 .site-navigation > a { transition: color .2s; }
 .site-navigation > a:hover { color: var(--blue); }
@@ -10,10 +12,16 @@
 .site-navigation .nav-support { color: var(--lavender); }
 .menu-button { display: none; }
 @media (max-width: 1000px) {
-  .header-inner { min-height: 4.8rem; }
+  .header-inner { min-height: 4.8rem; gap: 1rem; }
   .brand span { font-size: .95rem; }
   .menu-button { display: inline-flex; align-items: center; gap: 1rem; padding: .55rem .75rem; border: 1px solid rgba(255,255,255,.35); background: transparent; color: var(--white); }
   .site-navigation { display: none; position: absolute; inset: 100% 0 auto; padding: 1rem 1.25rem 1.5rem; background: var(--ink); border-bottom: 1px solid var(--line-dark); }
   .site-navigation.is-open { display: flex; flex-direction: column; align-items: stretch; gap: .25rem; }
   .site-navigation > a { padding: .9rem 1rem; }
+}
+@media (max-width: 420px) {
+  .header-inner .brand, .menu-button { gap: .5rem; }
+  .menu-button { padding-inline: .5rem; min-height: 2.75rem; }
+  .header-inner .brand { line-height: 1.15; }
+  .header-inner .brand img { flex-shrink: 0; }
 }

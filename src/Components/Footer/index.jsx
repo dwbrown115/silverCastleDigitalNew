@@ -14,7 +14,7 @@ function Footer() {
       <div className="container footer-top">
         <a className="brand footer-brand" href="/#hero">
           <img src="/silverCastleDigitalLogoVector.svg" alt="" width="414" height="512" />
-          <span>Silver Castle Digital</span>
+          <span>Silvercastle Digital</span>
         </a>
         <p>Independent thinking.<br />Useful things.</p>
         <a href="/#hero">Back to top <span aria-hidden="true">↑</span></a>
@@ -24,7 +24,7 @@ function Footer() {
           {socials.map(([name, url]) => <a href={url} target="_blank" rel="noreferrer" key={name}>{name}</a>)}
           <a href="/privacy/kitten-jump">KJR privacy</a>
         </div>
-        <span>© {new Date().getFullYear()} Silver Castle Digital</span>
+        <span>© {new Date().getFullYear()} Silvercastle Digital</span>
       </div>
     </footer>
   );

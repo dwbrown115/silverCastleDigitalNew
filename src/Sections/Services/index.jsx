@@ -14,12 +14,12 @@ function Services() {
         <div className="approach-copy">
           <p className="eyebrow">02 / The approach</p>
           <h2 id="approach-heading">Small practice.<br /><em>Personal stake.</em></h2>
-          <p className="approach-lead">I’m Dakota. Silver Castle Digital is where I build the things I want to exist.</p>
+          <p className="approach-lead">I’m Dakota. Silvercastle Digital is where I build the things I want to exist.</p>
           <p>I work directly with agentic systems to move from an idea to functioning software, then keep improving it through real use. That makes the process unusually fast without losing the human decisions that make a product worth using.</p>
           <a className="text-link" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
         </div>
         <figure className="portrait-frame">
-          <img src={portrait} alt="Dakota Brown, founder of Silver Castle Digital" loading="lazy" />
+          <img src={portrait} alt="Dakota Brown, founder of Silvercastle Digital" loading="lazy" />
           <figcaption><span>Dakota Brown</span><span>Builder & founder</span></figcaption>
         </figure>
       </div>

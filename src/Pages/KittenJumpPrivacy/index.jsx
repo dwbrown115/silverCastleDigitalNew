@@ -11,7 +11,7 @@ function KittenJumpPrivacy() {
           <h1>Privacy policy</h1>
           <p className="privacy-updated">Last updated September 20, 2026</p>
           <p className="privacy-lead">
-            SilverCastle Digital provides KJR: Take To The Sky (the “game”). This policy describes the Android game&apos;s handling of information, including privacy controls introduced with internal-test revision 3. For privacy questions, contact <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>.
+            Silvercastle Digital provides KJR: Take To The Sky (the “game”). This policy describes the Android game&apos;s handling of information, including privacy controls introduced with internal-test revision 3. For privacy questions, contact <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>.
           </p>
         </div>
       </header>
@@ -70,7 +70,7 @@ function KittenJumpPrivacy() {
         <section>
           <h2>Privacy requests</h2>
           <p>Depending on your location and applicable law, you may have rights to request access, correction, deletion or a copy of personal information, or to object to or restrict certain processing. Contact us to make a request or raise a concern. We may request proportionate information to verify the request. We will explain if we do not hold the information or if a provider must handle the request directly. Where applicable, you may also complain to your local data-protection authority.</p>
-          <a className="privacy-contact" href={`mailto:${privacyEmail}`}>Contact SilverCastle Digital <span aria-hidden="true">↗</span></a>
+          <a className="privacy-contact" href={`mailto:${privacyEmail}`}>Contact Silvercastle Digital <span aria-hidden="true">↗</span></a>
         </section>
 
         <section>
