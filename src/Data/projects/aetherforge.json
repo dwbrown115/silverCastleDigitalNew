@@ -4,6 +4,7 @@
   "category": "Game engines",
   "status": "In development",
   "intro": "A Magic: The Gathering rules engine that reads card text, manages mana, and resolves the stack. Play against an AI opponent or test a board state in the sandbox.",
+  "disclaimer": "AetherForge is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.\n\nRules engine built by Silvercastle Digital.",
   "cardIcon": "./aetherforge.svg",
   "tryHere": { "label": "Open AetherForge", "href": "https://aetherforge-engine.com/", "external": true },
   "overview": [

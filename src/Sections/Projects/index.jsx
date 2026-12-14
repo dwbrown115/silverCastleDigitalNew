@@ -83,7 +83,10 @@ export function ProjectCard({ project, index, stripePreview = false, showDetails
       <div className="project-art">{renderProjectArt(project, index)}</div>
       <div className="project-meta"><span>{project.category}</span><span className="project-status">{project.status}</span></div>
       <h3>{project.name}</h3>
-      <p>{project.intro}</p>
+      <p>
+        {project.intro}
+        {project.disclaimer && <small className="project-disclaimer">{project.disclaimer}</small>}
+      </p>
       {actions.length > 0 && (
         <div className="project-links">
           {actions.map((action) => (

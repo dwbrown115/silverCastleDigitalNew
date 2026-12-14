@@ -147,6 +147,9 @@ test("the new portfolio cards and their static pages expose the same public dest
     assert.ok(matches[0].includes(`<h3>${projectIndex[slug].name}</h3>`));
     const detail = readFileSync(new URL(`${slug}/index.html`, dist), "utf8");
     for (const markup of [matches[0], detail.match(/<main[\s\S]*?<\/main>/)[0]]) {
+      if (slug === "aetherforge-info") {
+        assert.ok(markup.includes(`<small class="project-disclaimer">${projectIndex[slug].disclaimer}</small>`));
+      }
       assert.deepEqual([...markup.matchAll(/href="(https:\/\/[^"]+)"/g)].map((match) => match[1]), links);
     }
   }

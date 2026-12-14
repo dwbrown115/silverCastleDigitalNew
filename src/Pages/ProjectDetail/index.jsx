@@ -63,12 +63,13 @@ function ProjectDetail() {
             </div>
             {content.status && <span className="detail-status">{content.status}</span>}
           </div>
-          {(content.intro || content.tryHere || content.secondaryAction || content.stripe || content.commerce) && <div className={`detail-intro-wrap${content.intro ? "" : " has-action-only"}`}>
+          {(content.intro || content.disclaimer || content.tryHere || content.secondaryAction || content.stripe || content.commerce) && <div className={`detail-intro-wrap${content.intro ? "" : " has-action-only"}`}>
             {content.intro && <p className="detail-intro">{content.intro}</p>}
             {(content.tryHere || content.secondaryAction) && <div className="detail-links">
               {renderActionLink(content.tryHere)}
               {renderActionLink(content.secondaryAction)}
             </div>}
+            {content.disclaimer && <small className="project-disclaimer">{content.disclaimer}</small>}
             <ProjectOffer content={content} projectName={project.name} dark />
           </div>}
         </div>

@@ -21,6 +21,7 @@
 .button-primary:hover { background: var(--lavender); }
 .button-secondary { border-color: rgba(255, 255, 255, .45); color: var(--white); }
 .button-secondary:hover { border-color: var(--white); background: rgba(255, 255, 255, .08); }
+.project-disclaimer { display: block; margin-top: 1rem; white-space: pre-line; font-size: .875rem; line-height: 1.5; }
 .text-link { display: inline-flex; align-items: center; gap: .8rem; padding-block: .45rem; border-bottom: 1px solid currentColor; font-size: .92rem; font-weight: 600; }
 .skip-link { position: fixed; z-index: 100; top: -5rem; left: 1rem; padding: .8rem 1rem; background: var(--white); color: var(--ink); }
 .skip-link:focus { top: 1rem; }

@@ -2,6 +2,8 @@
 
 Each project JSON creates its main page at `/<project-slug>`. Add optional entries to `pages` to create matching child routes at `/<project-slug>/<page-slug>`.
 
+An optional `disclaimer` displays on both the homepage card and project page. Use `\n\n` between paragraphs.
+
 An optional `cardIcon` points to an app icon for the homepage card. The full project page still uses `image`. For a second link beside `tryHere`, add `secondaryAction` with the same `label`, `href` and `external` fields. Both links appear on the card and project page.
 
 Project and child-page images can live in the same folder as the JSON. Reference them with a relative path such as `"image": "./harbor-search.png"`. Absolute public paths and full URLs continue to work.
